@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://res.cloudinary.com/z36mlv3c/image/upload/v1785494588/kayoko_w_x2parw.svg" width="56" height="56" />
+  <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjI3LjEgNjI3LjEiPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0ibTAgMCAyNTUgNjI3aDM3MkwyMTMgMjEzIDYyNyAwem0zNzkgMjM2IDI0OCAyMzlWMTMyek0xNDYgNjI3IDAgMjY1djM2MnoiIC8+PC9zdmc+" width="56" height="56" />
 </p>
 
 <p align="center">
