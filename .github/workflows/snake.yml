@@ -25,16 +25,16 @@ jobs:
 
       - name: Prepare background image
         run: |
-          URL="https://static.wikitide.net/bluearchivewiki/thumb/9/99/Memorial_Lobby_Kayoko_%28Dress%29.jpg/1280px-Memorial_Lobby_Kayoko_%28Dress%29.jpg"
-          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -A "Mozilla/5.0" -o bg-full.jpg "$URL" \
+          URL="https://static.wikitide.net/bluearchivewiki/4/4c/Memorial_Lobby_Kayoko_%28New_Year%29.png"
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -A "Mozilla/5.0" -o bg-full.img "$URL" \
             || { echo "Download failed, looking for a committed image in assets/"; \
-                 cp "$(ls assets/*.jpg assets/*.jpeg assets/*.png 2>/dev/null | head -n 1)" bg-full.jpg; }
+                 cp "$(ls assets/*.jpg assets/*.jpeg assets/*.png 2>/dev/null | head -n 1)" bg-full.img; }
           pip install --quiet pillow
           python3 - <<'EOF'
           from PIL import Image
-          im = Image.open("bg-full.jpg").convert("RGB")
+          im = Image.open("bg-full.img").convert("RGB")
           if im.width > 900:
-              im = im.resize((900, round(im.height * 900 / im.width)))
+              im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)
           im.save("bg.jpg", quality=72)
           EOF
 
@@ -85,9 +85,9 @@ jobs:
             <image id="kbg" href="data:image/jpeg;base64,{b64}" x="{x}" y="{iy}" width="{w}" height="{ih}" preserveAspectRatio="xMidYMid slice"/>
             <filter id="kblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
             <linearGradient id="ksheen" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
-              <stop offset="0.5" stop-color="#fff" stop-opacity="0.03"/>
-              <stop offset="1" stop-color="#fff" stop-opacity="0.10"/>
+              <stop offset="0" stop-color="#fff" stop-opacity="0.14"/>
+              <stop offset="0.5" stop-color="#fff" stop-opacity="0.02"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0.06"/>
             </linearGradient>
             <linearGradient id="kline" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#fff"/>
@@ -96,9 +96,10 @@ jobs:
           </defs>
           <g clip-path="url(#kclip)">
             <use href="#kbg"/>
-            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#0a1a2a" opacity="0.10"/>
+            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#050d16" opacity="0.30"/>
             <use href="#kbg" filter="url(#kblur)"/>
-            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" opacity="0.12"/>
+            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#050d16" opacity="0.30"/>
+            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" opacity="0.04"/>
             <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#ksheen)"/>
             <rect x="{x}" y="{y}" width="{w}" height="5" fill="url(#kline)"/>
             <rect x="{x}" y="{y + h - 5}" width="{w}" height="5" fill="url(#kline)"/>
