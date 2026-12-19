@@ -1,4 +1,4 @@
-name: Generate Profile Cards
+name: Generate Snake Animation
 
 on:
   schedule:
@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
       - name: Generate snake SVG
         uses: Platane/snk/svg-only@v3
         with:
@@ -21,11 +23,9 @@ jobs:
             dist/snake.svg?color_snake=#fafafa&color_dots=#16202c,#0e7490,#0891b2,#06b6d4,#22d3ee
             dist/snake-dark.svg?color_snake=#fafafa&color_dots=#16202c,#0e7490,#0891b2,#06b6d4,#22d3ee
 
-      - name: Download background image
+      - name: Prepare background image
         run: |
-          curl -fsSL -A "Mozilla/5.0" -o bg-full.jpg \
-            "https://static.wikitide.net/bluearchivewiki/thumb/5/52/Memorial_Lobby_Kayoko.jpg/1280px-Memorial_Lobby_Kayoko.jpg"
-          convert bg-full.jpg -resize 900x -quality 72 bg.jpg || cp bg-full.jpg bg.jpg
+          convert assets/bg.jpg -resize 900x -quality 72 bg.jpg || cp assets/bg.jpg bg.jpg
 
       - name: Download stat cards
         run: |
