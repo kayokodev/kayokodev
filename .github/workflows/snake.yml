@@ -44,16 +44,24 @@ jobs:
 
           b64 = base64.b64encode(open("bg.jpg", "rb").read()).decode()
 
+          def attr(tag, name):
+              m = re.search(r'(?<![-\w])' + name + r'''\s*=\s*["']([^"']+)["']''', tag)
+              return m.group(1) if m else None
+
+          def num(v):
+              return float(re.match(r"[-\d.]+", v).group(0))
+
           def glass(path, snake=False):
+              print("processing", path)
               s = open(path).read()
               tag = re.search(r"<svg[^>]*>", s).group(0)
 
-              m = re.search(r'viewBox="([-\d.]+)[ ,]+([-\d.]+)[ ,]+([-\d.]+)[ ,]+([-\d.]+)"', tag)
-              if m:
-                  x, y, w, h = [float(v) for v in m.groups()]
+              vb = attr(tag, "viewBox")
+              if vb:
+                  x, y, w, h = [float(v) for v in re.split(r"[ ,]+", vb.strip())]
               else:
-                  w = float(re.search(r'width="([\d.]+)', tag).group(1))
-                  h = float(re.search(r'height="([\d.]+)', tag).group(1))
+                  w = num(attr(tag, "width"))
+                  h = num(attr(tag, "height"))
                   x = y = 0.0
 
               ih = max(w * 203 / 300, h)
