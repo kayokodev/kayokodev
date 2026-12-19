@@ -25,7 +25,7 @@ jobs:
 
       - name: Prepare background images
         run: |
-          SNAKE_URL="https://static.wikitide.net/bluearchivewiki/thumb/9/99/Memorial_Lobby_Kayoko_%28Dress%29.jpg/1280px-Memorial_Lobby_Kayoko_%28Dress%29.jpg"
+          SNAKE_URL="https://static.wikitide.net/bluearchivewiki/thumb/5/52/Memorial_Lobby_Kayoko.jpg/1280px-Memorial_Lobby_Kayoko.jpg"
           STATS_URL="https://static.wikitide.net/bluearchivewiki/4/4c/Memorial_Lobby_Kayoko_%28New_Year%29.png"
           FALLBACK="$(ls assets/*.jpg assets/*.jpeg assets/*.png 2>/dev/null | head -n 1)"
 
