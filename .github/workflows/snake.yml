@@ -25,7 +25,18 @@ jobs:
 
       - name: Prepare background image
         run: |
-          convert assets/bg.jpg -resize 900x -quality 72 bg.jpg || cp assets/bg.jpg bg.jpg
+          URL="https://static.wikitide.net/bluearchivewiki/thumb/9/99/Memorial_Lobby_Kayoko_%28Dress%29.jpg/1280px-Memorial_Lobby_Kayoko_%28Dress%29.jpg"
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -A "Mozilla/5.0" -o bg-full.jpg "$URL" \
+            || { echo "Download failed, looking for a committed image in assets/"; \
+                 cp "$(ls assets/*.jpg assets/*.jpeg assets/*.png 2>/dev/null | head -n 1)" bg-full.jpg; }
+          pip install --quiet pillow
+          python3 - <<'EOF'
+          from PIL import Image
+          im = Image.open("bg-full.jpg").convert("RGB")
+          if im.width > 900:
+              im = im.resize((900, round(im.height * 900 / im.width)))
+          im.save("bg.jpg", quality=72)
+          EOF
 
       - name: Download stat cards
         run: |
@@ -41,8 +52,10 @@ jobs:
         run: |
           python3 - <<'EOF'
           import base64, re
+          from PIL import Image
 
           b64 = base64.b64encode(open("bg.jpg", "rb").read()).decode()
+          bw, bh = Image.open("bg.jpg").size
 
           def attr(tag, name):
               m = re.search(r'(?<![-\w])' + name + r'''\s*=\s*["']([^"']+)["']''', tag)
@@ -64,7 +77,7 @@ jobs:
                   h = num(attr(tag, "height"))
                   x = y = 0.0
 
-              ih = max(w * 203 / 300, h)
+              ih = max(w * bh / bw, h)
               iy = y - (ih - h) / 2
 
               bg = f"""
