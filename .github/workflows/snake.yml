@@ -13,7 +13,7 @@ jobs:
       - name: Generate snake SVG
         uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: simonov41coder
+          github_user_name: kayokodev
           outputs: |
             dist/snake.svg
             dist/snake-dark.svg?color_snake=#c0c0c0&color_dots=#23120b,#351d10,#522d16,#6f4224,#8d5a34
