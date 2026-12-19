@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjI3LjEgNjI3LjEiPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0ibTAgMCAyNTUgNjI3aDM3MkwyMTMgMjEzIDYyNyAwem0zNzkgMjM2IDI0OCAyMzlWMTMyek0xNDYgNjI3IDAgMjY1djM2MnoiIC8+PC9zdmc+" width="56" height="56" />
+  <img src="https://res.cloudinary.com/z36mlv3c/image/upload/v1785493487/kayoko_w_kmkwk6.svg" width="56" height="56" />
 </p>
 
 <p align="center">
@@ -8,15 +8,15 @@
 
 <div align="center">
 
-  <img src="https://img.shields.io/github/followers/Kayoko?label=Followers&style=flat-square&labelColor=0a0a0a&color=000000&logo=github&logoColor=06b6d4" />
-  <img src="https://img.shields.io/github/stars/Kayoko?label=Stars&style=flat-square&labelColor=0a0a0a&color=000000&logo=github&logoColor=1563A5" />
+  <img src="https://img.shields.io/github/followers/kayokodev?label=Followers&style=flat-square&labelColor=0a0a0a&color=000000&logo=github&logoColor=06b6d4" />
+  <img src="https://img.shields.io/github/stars/kayokodev?label=Stars&style=flat-square&labelColor=0a0a0a&color=000000&logo=github&logoColor=1563A5" />
   <img src="https://img.shields.io/badge/Mobile%20Dev-Termux-000000?style=flat-square&labelColor=1563A5&color=000000" />
 
 </div>
 
 ---
 
-### 🧠 Currently Learning
+<h3 align="center">🧠 Currently Learning</h3>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=c,cpp,go,zig" draggable="false" />
@@ -24,7 +24,7 @@
 
 ---
 
-### 🛠️ Tech Stack
+<h3 align="center">🛠️ Tech Stack</h3>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=html,css,js,python,cpp,go" draggable="false" />
@@ -36,31 +36,33 @@
 
 ---
 
-### 🎮 Interests
-
-<div align="left">
-
-<img src="https://img.shields.io/badge/War%20Thunder-Gamer-000000?style=for-the-badge&labelColor=1563A5&color=000000" />
-<img src="https://img.shields.io/badge/Blue%20Archive-Waifu%20Hunter-000000?style=for-the-badge&labelColor=06b6d4&color=000000" />
-<img src="https://img.shields.io/badge/Low--Level-Enjoyer-000000?style=for-the-badge&labelColor=2f7dc2&color=000000" />
-
-</div>
-
----
-
-### 📊 GitHub Stats
+<h3 align="center">🎮 Interests</h3>
 
 <div align="center">
-  <img src="https://github-readme-stats-fast.vercel.app/api?username=Kayoko&show_icons=true&hide_border=true&card_width=500&bg_color=000000&title_color=fafafa&icon_color=06b6d4&text_color=a1a1aa&ring_color=1563A5" />
-  <br/>
-  <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Kayoko&layout=compact&hide_border=true&card_width=500&bg_color=000000&title_color=fafafa&text_color=a1a1aa" />
-  <br/>
-  <img src="https://streak-stats.demolab.com?user=Kayoko&hide_border=true&background=000000&stroke=171717&ring=1563A5&fire=06b6d4&currStreakLabel=fafafa&sideLabels=fafafa&currStreakNum=a1a1aa&sideNums=a1a1aa&dates=262626" />
+
+  <img src="https://img.shields.io/badge/War%20Thunder-Gamer-000000?style=for-the-badge&labelColor=1563A5&color=000000" />
+  <img src="https://img.shields.io/badge/Blue%20Archive-Waifu%20Hunter-000000?style=for-the-badge&labelColor=06b6d4&color=000000" />
+  <img src="https://img.shields.io/badge/Low--Level-Enjoyer-000000?style=for-the-badge&labelColor=2f7dc2&color=000000" />
+
 </div>
 
 ---
 
-### ⚡ Current Focus
+<h3 align="center">📊 GitHub Stats</h3>
+
+<div align="center">
+  <img src="https://github-readme-stats-fast.vercel.app/api?username=kayokodev&show_icons=true&hide_border=true&card_width=500&bg_color=000000&title_color=fafafa&icon_color=06b6d4&text_color=a1a1aa&ring_color=1563A5" />
+  <br/>
+  <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=kayokodev&layout=compact&hide_border=true&card_width=500&bg_color=000000&title_color=fafafa&text_color=a1a1aa" />
+  <br/>
+  <img src="https://streak-stats.demolab.com?user=kayokodev&hide_border=true&background=000000&stroke=171717&ring=1563A5&fire=06b6d4&currStreakLabel=fafafa&sideLabels=fafafa&currStreakNum=a1a1aa&sideNums=a1a1aa&dates=262626" />
+</div>
+
+---
+
+<h3 align="center">⚡ Current Focus</h3>
+
+<div align="center">
 
 ```text
 - Building stuff on mobile (Termux grind 💀)
@@ -68,10 +70,16 @@
 - Experimenting with APIs & systems
 ```
 
+</div>
+
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kayoko/Kayoko/output/snake-dark.svg" alt="Snake animation" draggable="false" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kayokodev/kayokodev/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kayokodev/kayokodev/output/snake.svg" />
+    <img src="https://raw.githubusercontent.com/kayokodev/kayokodev/output/snake-dark.svg" alt="Snake animation" draggable="false" />
+  </picture>
 </p>
 
 ---
@@ -79,4 +87,3 @@
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=000000&height=100&section=footer" />
 </p>
-
