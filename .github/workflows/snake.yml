@@ -23,19 +23,25 @@ jobs:
             dist/snake.svg?color_snake=#fafafa&color_dots=#16202c,#0e7490,#0891b2,#06b6d4,#22d3ee
             dist/snake-dark.svg?color_snake=#fafafa&color_dots=#16202c,#0e7490,#0891b2,#06b6d4,#22d3ee
 
-      - name: Prepare background image
+      - name: Prepare background images
         run: |
-          URL="https://static.wikitide.net/bluearchivewiki/4/4c/Memorial_Lobby_Kayoko_%28New_Year%29.png"
-          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -A "Mozilla/5.0" -o bg-full.img "$URL" \
-            || { echo "Download failed, looking for a committed image in assets/"; \
-                 cp "$(ls assets/*.jpg assets/*.jpeg assets/*.png 2>/dev/null | head -n 1)" bg-full.img; }
+          SNAKE_URL="https://static.wikitide.net/bluearchivewiki/thumb/9/99/Memorial_Lobby_Kayoko_%28Dress%29.jpg/1280px-Memorial_Lobby_Kayoko_%28Dress%29.jpg"
+          STATS_URL="https://static.wikitide.net/bluearchivewiki/4/4c/Memorial_Lobby_Kayoko_%28New_Year%29.png"
+          FALLBACK="$(ls assets/*.jpg assets/*.jpeg assets/*.png 2>/dev/null | head -n 1)"
+
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -A "Mozilla/5.0" -o snake-full.img "$SNAKE_URL" \
+            || { echo "Snake image download failed, using fallback"; cp "$FALLBACK" snake-full.img; }
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -A "Mozilla/5.0" -o stats-full.img "$STATS_URL" \
+            || { echo "Stats image download failed, using fallback"; cp "$FALLBACK" stats-full.img; }
+
           pip install --quiet pillow
           python3 - <<'EOF'
           from PIL import Image
-          im = Image.open("bg-full.img").convert("RGB")
-          if im.width > 900:
-              im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)
-          im.save("bg.jpg", quality=72)
+          for src, dst in (("snake-full.img", "bg-snake.jpg"), ("stats-full.img", "bg-stats.jpg")):
+              im = Image.open(src).convert("RGB")
+              if im.width > 900:
+                  im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)
+              im.save(dst, quality=72)
           EOF
 
       - name: Download stat cards
@@ -54,9 +60,6 @@ jobs:
           import base64, re
           from PIL import Image
 
-          b64 = base64.b64encode(open("bg.jpg", "rb").read()).decode()
-          bw, bh = Image.open("bg.jpg").size
-
           def attr(tag, name):
               m = re.search(r'(?<![-\w])' + name + r'''\s*=\s*["']([^"']+)["']''', tag)
               return m.group(1) if m else None
@@ -64,8 +67,11 @@ jobs:
           def num(v):
               return float(re.match(r"[-\d.]+", v).group(0))
 
-          def glass(path, snake=False):
-              print("processing", path)
+          def glass(path, bgfile, snake=False):
+              print("processing", path, "with", bgfile)
+              b64 = base64.b64encode(open(bgfile, "rb").read()).decode()
+              bw, bh = Image.open(bgfile).size
+
               s = open(path).read()
               tag = re.search(r"<svg[^>]*>", s).group(0)
 
@@ -83,7 +89,7 @@ jobs:
               bg = f"""
           <defs>
             <image id="kbg" href="data:image/jpeg;base64,{b64}" x="{x}" y="{iy}" width="{w}" height="{ih}" preserveAspectRatio="xMidYMid slice"/>
-            <filter id="kblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+            <filter id="kblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.5"/></filter>
             <linearGradient id="ksheen" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#fff" stop-opacity="0.14"/>
               <stop offset="0.5" stop-color="#fff" stop-opacity="0.02"/>
@@ -117,9 +123,9 @@ jobs:
               open(path, "w").write(s)
 
           for f in ("dist/snake.svg", "dist/snake-dark.svg"):
-              glass(f, snake=True)
+              glass(f, "bg-snake.jpg", snake=True)
           for f in ("dist/stats.svg", "dist/langs.svg", "dist/streak.svg"):
-              glass(f)
+              glass(f, "bg-stats.jpg")
           EOF
 
       - name: Push to output branch
