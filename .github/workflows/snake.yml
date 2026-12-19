@@ -1,4 +1,4 @@
-name: Generate Snake Animation
+name: Generate Profile Cards
 
 on:
   schedule:
@@ -27,6 +27,16 @@ jobs:
             "https://static.wikitide.net/bluearchivewiki/thumb/5/52/Memorial_Lobby_Kayoko.jpg/1280px-Memorial_Lobby_Kayoko.jpg"
           convert bg-full.jpg -resize 900x -quality 72 bg.jpg || cp bg-full.jpg bg.jpg
 
+      - name: Download stat cards
+        run: |
+          U=kayokodev
+          curl -fsSL --retry 3 -o dist/stats.svg \
+            "https://github-readme-stats-fast.vercel.app/api?username=$U&show_icons=true&hide_border=true&card_width=500&bg_color=00000000&title_color=ffffff&icon_color=22d3ee&text_color=e4e4e7&ring_color=22d3ee"
+          curl -fsSL --retry 3 -o dist/langs.svg \
+            "https://github-readme-stats-fast.vercel.app/api/top-langs/?username=$U&layout=compact&hide_border=true&card_width=500&bg_color=00000000&title_color=ffffff&text_color=e4e4e7"
+          curl -fsSL --retry 3 -o dist/streak.svg \
+            "https://streak-stats.demolab.com?user=$U&hide_border=true&background=00000000&stroke=00000000&ring=22d3ee&fire=22d3ee&currStreakLabel=ffffff&sideLabels=ffffff&currStreakNum=e4e4e7&sideNums=e4e4e7&dates=d4d4d8"
+
       - name: Apply glass style
         run: |
           python3 - <<'EOF'
@@ -34,16 +44,24 @@ jobs:
 
           b64 = base64.b64encode(open("bg.jpg", "rb").read()).decode()
 
-          for f in ("dist/snake.svg", "dist/snake-dark.svg"):
-              s = open(f).read()
+          def glass(path, snake=False):
+              s = open(path).read()
+              tag = re.search(r"<svg[^>]*>", s).group(0)
 
-              m = re.search(r'viewBox="([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)"', s)
-              x, y, w, h = [float(v) for v in m.groups()]
-              ih = w * 203 / 300  # image height at full width
+              m = re.search(r'viewBox="([-\d.]+)[ ,]+([-\d.]+)[ ,]+([-\d.]+)[ ,]+([-\d.]+)"', tag)
+              if m:
+                  x, y, w, h = [float(v) for v in m.groups()]
+              else:
+                  w = float(re.search(r'width="([\d.]+)', tag).group(1))
+                  h = float(re.search(r'height="([\d.]+)', tag).group(1))
+                  x = y = 0.0
+
+              ih = max(w * 203 / 300, h)
+              iy = y - (ih - h) / 2
 
               bg = f"""
           <defs>
-            <image id="kbg" href="data:image/jpeg;base64,{b64}" x="{x}" y="{y - 60}" width="{w}" height="{ih}" preserveAspectRatio="xMidYMid slice"/>
+            <image id="kbg" href="data:image/jpeg;base64,{b64}" x="{x}" y="{iy}" width="{w}" height="{ih}" preserveAspectRatio="xMidYMid slice"/>
             <filter id="kblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
             <linearGradient id="ksheen" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
@@ -53,25 +71,33 @@ jobs:
             <linearGradient id="kline" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#fff"/>
             </linearGradient>
+            <clipPath id="kclip"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath>
           </defs>
-          <use href="#kbg"/>
-          <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#0a1a2a" opacity="0.10"/>
-          <use href="#kbg" filter="url(#kblur)"/>
-          <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" opacity="0.12"/>
-          <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#ksheen)"/>
-          <rect x="{x}" y="{y}" width="{w}" height="5" fill="url(#kline)"/>
-          <rect x="{x}" y="{y + h - 5}" width="{w}" height="5" fill="url(#kline)"/>
+          <g clip-path="url(#kclip)">
+            <use href="#kbg"/>
+            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#0a1a2a" opacity="0.10"/>
+            <use href="#kbg" filter="url(#kblur)"/>
+            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" opacity="0.12"/>
+            <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#ksheen)"/>
+            <rect x="{x}" y="{y}" width="{w}" height="5" fill="url(#kline)"/>
+            <rect x="{x}" y="{y + h - 5}" width="{w}" height="5" fill="url(#kline)"/>
+          </g>
           """
+              s = s.replace(tag, tag + bg, 1)
 
-              style = """<style>
+              if snake:
+                  style = """<style>
           .c{fill-opacity:.8;stroke:#fff;stroke-opacity:.4;stroke-width:1px}
           .s{stroke:#06b6d4;stroke-width:1.5px}
           </style>"""
+                  s = s.rstrip()[: -len("</svg>")] + style + "</svg>"
 
-              s = re.sub(r"(<svg[^>]*>)", lambda mm: mm.group(1) + bg, s, count=1)
-              s = s.rstrip()
-              s = s[: -len("</svg>")] + style + "</svg>"
-              open(f, "w").write(s)
+              open(path, "w").write(s)
+
+          for f in ("dist/snake.svg", "dist/snake-dark.svg"):
+              glass(f, snake=True)
+          for f in ("dist/stats.svg", "dist/langs.svg", "dist/streak.svg"):
+              glass(f)
           EOF
 
       - name: Push to output branch
