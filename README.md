@@ -55,31 +55,12 @@
   <img src="https://raw.githubusercontent.com/kayokodev/kayokodev/output/streak.svg" />
 </div>
 
----
-
-<h3 align="center">⚡ Current Focus</h3>
-
-<div align="center">
-
-```text
-- Modding Minecraft
-- Learning low-level programming
-- Experimenting with APIs & systems
-```
-
-</div>
-
----
-
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kayokodev/kayokodev/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kayokodev/kayokodev/output/snake.svg" />
+    <source srcset="https://raw.githubusercontent.com/kayokodev/kayokodev/output/snake-dark.svg" />
     <img src="https://raw.githubusercontent.com/kayokodev/kayokodev/output/snake-dark.svg" alt="Snake animation" draggable="false" />
   </picture>
 </p>
-
----
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=000000&height=100&section=footer" />
