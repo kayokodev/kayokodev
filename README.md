@@ -10,7 +10,7 @@
 
   <img src="https://img.shields.io/github/followers/kayokodev?label=Followers&style=flat-square&labelColor=0a0a0a&color=000000&logo=github&logoColor=06b6d4" />
   <img src="https://img.shields.io/github/stars/kayokodev?label=Stars&style=flat-square&labelColor=0a0a0a&color=000000&logo=github&logoColor=1563A5" />
-  <img src="https://img.shields.io/badge/Mobile%20Dev-Termux-000000?style=flat-square&labelColor=1563A5&color=000000" />
+  <img src="https://img.shields.io/badge/Minecraft-Modding-000000?style=flat-square&labelColor=1563A5&color=000000" />
 
 </div>
 
@@ -27,11 +27,11 @@
 <h3 align="center">🛠️ Tech Stack</h3>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,python,cpp,go" draggable="false" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,python,cpp,go,java" draggable="false" />
 </p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=git,github,linux" draggable="false" />
+  <img src="https://skillicons.dev/icons?i=git,github,linux,gradle" draggable="false" />
 </p>
 
 ---
@@ -42,6 +42,7 @@
 
   <img src="https://img.shields.io/badge/War%20Thunder-Gamer-000000?style=for-the-badge&labelColor=1563A5&color=000000" />
   <img src="https://img.shields.io/badge/Blue%20Archive-Waifu%20Hunter-000000?style=for-the-badge&labelColor=06b6d4&color=000000" />
+  <img src="https://img.shields.io/badge/Minecraft-Modder-000000?style=for-the-badge&labelColor=1563A5&color=000000" />
   <img src="https://img.shields.io/badge/Low--Level-Enjoyer-000000?style=for-the-badge&labelColor=2f7dc2&color=000000" />
 
 </div>
@@ -65,7 +66,7 @@
 <div align="center">
 
 ```text
-- Building stuff on mobile (Termux grind 💀)
+- Modding Minecraft
 - Learning low-level programming
 - Experimenting with APIs & systems
 ```
