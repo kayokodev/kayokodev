@@ -48,11 +48,11 @@
 <h3 align="center">📊 GitHub Stats</h3>
 
 <div align="center">
-  <img src="https://github-readme-stats-fast.vercel.app/api?username=kayokodev&show_icons=true&hide_border=true&card_width=500&bg_color=000000&title_color=fafafa&icon_color=06b6d4&text_color=a1a1aa&ring_color=1563A5" />
+  <img src="https://raw.githubusercontent.com/kayokodev/kayokodev/output/stats.svg" />
   <br/>
-  <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=kayokodev&layout=compact&hide_border=true&card_width=500&bg_color=000000&title_color=fafafa&text_color=a1a1aa" />
+  <img src="https://raw.githubusercontent.com/kayokodev/kayokodev/output/langs.svg" />
   <br/>
-  <img src="https://streak-stats.demolab.com?user=kayokodev&hide_border=true&background=000000&stroke=171717&ring=1563A5&fire=06b6d4&currStreakLabel=fafafa&sideLabels=fafafa&currStreakNum=a1a1aa&sideNums=a1a1aa&dates=262626" />
+  <img src="https://raw.githubusercontent.com/kayokodev/kayokodev/output/streak.svg" />
 </div>
 
 ---
